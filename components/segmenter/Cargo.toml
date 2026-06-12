@@ -47,7 +47,7 @@ itertools = { workspace = true }
 ndarray = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
-unicode-linebreak = "*"
+unicode-linebreak = {git="https://github.com/axelf4/unicode-linebreak", rev="e23fd4ab367edeb8b1944e6df6cb4930260d9979"}
 
 [target.'cfg(not(target_arch = "wasm32"))'.dev-dependencies]
 criterion = { workspace = true }

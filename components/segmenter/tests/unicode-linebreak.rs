@@ -87,6 +87,7 @@ where
 
 fn line_break_test(file: &'static str) {
     let test_iter = TestContentIterator::new(file);
+    let mut failed = false;
     for (i, test) in test_iter.enumerate() {
         let s: String = test.chars.into_iter().collect();
         let iter = unicode_linebreak::linebreaks(&s).map(|(idx, _)| idx);
@@ -130,9 +131,10 @@ fn line_break_test(file: &'static str) {
                 )
             }
             println!("Test case #{i}");
-            panic!()
+            failed = true;
         }
     }
+    if failed {panic!();}
 }
 
 #[test]

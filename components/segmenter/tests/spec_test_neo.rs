@@ -58,6 +58,7 @@ where
             let mut ascii_only = true;
             for (count, item) in v.enumerate() {
                 if count % 2 == 1 {
+                    println!("{}",item);
                     let ch = char::from_u32(u32::from_str_radix(item, 16).unwrap()).unwrap();
                     chars.push(ch);
 
